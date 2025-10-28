@@ -1,0 +1,15 @@
+# render.yaml for Render.com
+services:
+  - type: web
+    name: finnhub-proxy
+    env: python
+    plan: free
+    buildCommand: ""
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: FINNHUB_TOKEN
+        sync: false  # set in the Render dashboard
+      - key: PROXY_API_KEY
+        sync: false
+      - key: CORS_ALLOW_ORIGINS
+        value: "*"
